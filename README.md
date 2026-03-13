@@ -2,18 +2,9 @@
 
 A local Retrieval-Augmented Generation (RAG) project for asking questions about PDF documents with free Hugging Face models.
 
-## What It Does
+## Overview
 
-- Loads a PDF with LangChain's `PyPDFLoader`
-- Splits pages into retrieval chunks
-- Embeds chunks with `sentence-transformers/all-MiniLM-L6-v2`
-- Stores vectors locally in Chroma
-- Answers questions with `google/flan-t5-base`
-- Runs in a single command through the project root `main.py`
-
-## Why This Project Exists
-
-This repository is a compact, local-first RAG implementation designed to show the core moving parts clearly:
+`pdf_bot` is a compact, local-first PDF question-answering project that demonstrates the core RAG workflow clearly:
 
 - document ingestion
 - chunking
@@ -21,7 +12,16 @@ This repository is a compact, local-first RAG implementation designed to show th
 - retrieval
 - grounded generation
 
-It favors readability and a direct command-line workflow over framework-heavy abstractions.
+It is built to stay simple, readable, and easy to run from the command line.
+
+## Features
+
+- PDF loading with LangChain's `PyPDFLoader`
+- text chunking for retrieval
+- local vector storage with ChromaDB
+- free embedding model via Sentence Transformers
+- free answer generation model via Hugging Face Transformers
+- single-command project entrypoint
 
 ## Tech Stack
 
@@ -52,7 +52,7 @@ pdf_bot/
 `-- requirements.txt
 ```
 
-## Setup
+## Installation
 
 ```powershell
 python -m venv .venv
@@ -62,56 +62,47 @@ pip install -r requirements.txt
 
 ## Run
 
-The clean root command is:
+From the project root:
 
 ```powershell
-.venv\Scripts\python main.py --reuse-existing-store
+python main.py
 ```
 
-This prompts once for your question and runs the bot against `data/raw/policy.pdf`.
-
-If the required models are not cached locally yet:
+If you want to run the pipeline entrypoint directly from `src`:
 
 ```powershell
-.venv\Scripts\python main.py --reuse-existing-store --allow-downloads
+python src/main.py --question "What is this document about?"
 ```
 
-You can also skip the prompt:
-
-```powershell
-.venv\Scripts\python main.py --question "What is this document about?" --reuse-existing-store
-```
-
-## Rename Note
-
-The old typoed module name `rag_pipeling.py` is intentionally kept only as an error stub. If you run it directly, it fails with a clear message telling you to use `rag_pipeline.py` or the root `main.py`.
-
-## Pipeline Flow
+## How It Works
 
 1. Load the PDF
 2. Split pages into chunks
 3. Embed chunks into a local Chroma collection
 4. Retrieve the top-k chunks for the question
-5. Generate an answer from retrieved context only
+5. Generate an answer from retrieved context
 
-## Notes On Quality
+## Use Cases
 
-This is a functional local RAG prototype, not a finished production system.
-
-- It uses free local models by default.
-- Retrieval quality is weaker on highly repetitive documents.
-- Answer accuracy depends heavily on whether the right chunks are retrieved.
-
-In an informal benchmark on the bundled synthetic PDF, the current strict score was about `43%` on page-specific and summary-style questions. That limitation is documented here rather than hidden, because the repo should be honest about what it does well and where it still needs work.
-
-## Future Improvements
-
-- improve retrieval for repetitive documents
-- add evaluation scripts and benchmarks
-- switch to `langchain_huggingface` to remove the current embedding deprecation warning
-- support multiple PDFs and richer document metadata
-- expose a lightweight API or web UI
+- local PDF question answering
+- lightweight RAG experimentation
+- learning the basics of retrieval-augmented generation
+- building a foundation for a larger document assistant
 
 ## License
 
-MIT
+This project is licensed under the MIT License.
+
+You are free to use, modify, distribute, and build on top of this project, subject to the terms in the [`LICENSE`](C:\Users\butem\Desktop\CODES\pdf_bot\LICENSE) file.
+
+## Support
+
+If this project helped you, consider starring the repository on GitHub. It helps the project get discovered and signals that the work was useful.
+
+## Future Scope
+
+- improve retrieval quality for repetitive documents
+- add evaluation scripts and benchmarks
+- support multiple PDFs
+- add an API or web interface
+- improve answer formatting and source presentation
