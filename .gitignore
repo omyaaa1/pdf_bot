@@ -1,0 +1,18 @@
+# Python bytecode caches generated when modules run.
+__pycache__/
+*.py[cod]
+
+# Virtual environment and local environment overrides.
+.venv/
+.env
+
+# Persisted vector database generated at runtime.
+vector_store/
+
+# Local editor metadata.
+.vscode/
+.ipynb_checkpoints/
+
+# OS-specific clutter.
+.DS_Store
+Thumbs.db
