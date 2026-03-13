@@ -313,3 +313,9 @@ python main.py
 ```powershell
 .venv\Scripts\python src\rag_pipeline.py --pdf data\raw\policy.pdf --question "What is this document about?"
 ```
+
+### 28) GitHub Push Adjustment
+- The GitHub repository was created successfully as `pdf_bot`.
+- The initial push was blocked because the current GitHub token does not have `workflow` scope.
+- To complete the push cleanly, `.github/workflows/ci.yml` was removed from the repo contents for now.
+- The project can still be pushed and used normally; CI can be added later with a token that has workflow permissions.
